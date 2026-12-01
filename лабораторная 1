@@ -1,0 +1,494 @@
+<h1> Тема: Указатели <h1>
+
+Task 1: упражнения с malloc и сложными однострочными выражениями в Cс присваиваниями внутри 
+Внутри функции int main(void) { /*...*/ } определите указатель: double ***pointer = NULL; Инициализируйте этот указатель адресом другого указателя типа double **, который указывает, в свою очередь, на переменную double. Используйте pointer для записи и чтения в эту переменную значения 2. 
+
+Список идентификаторов: 
+
+Name | type | meaning
+pointer | double | выводимая переменная
+*pointer | double | указатель на pointer
+**pointer | double | указатель на *pointer
+***pointer | double |указатель на **pointer
+
+Program code:
+#include"stdio.h"
+#include"stdlib.h"
+
+int main(void) {
+    double ***pointer = NULL;
+
+
+    pointer = malloc(sizeof(double**));
+    *pointer = malloc(sizeof(double*));
+    **pointer = malloc(sizeof(double));
+    ***pointer = 2.0;
+
+    printf("%.0f\n", ***pointer);
+
+    free(**pointer);
+    free(*pointer);
+    free(pointer);
+
+    return 0;
+}
+
+Result:
+<img scr = "C:\Users\User\OneDrive\Документы\GitHub\Pavlova лр1\1.png" alt="">
+
+---
+
+Task 2: итерация массива с помощью арифметики указателей
+Напишите программу, которая создает одномерный динамический массив из чисел с плавающей точкой двойной точности, заполняет его значениями с клавиатуры и выводит все элементы массива, используя арифметику указателей (оператор +), а не оператор доступа к элементам массива []. 
+
+List of identifiers:
+Name | type | meaning
+i | int | параметр цикла
+n | int | количество элементов
+A | double | массив
+*A | double | указатель на A
+
+Program code:
+#include"stdio.h"
+#include"stdlib.h"
+int main() {
+    int n;
+    scanf("%d", &n);
+    double *A = malloc(n * sizeof(double));
+ 
+    if (A == NULL) {
+        printf("Ошибка выделения памяти.\n");
+        return 1;
+    }
+
+    for (int i = 0; i < n; i++) {
+        scanf("%lf", A + i); 
+    }
+
+    printf("Элементы массива:\n");
+    for (int i = 0; i < n; i++) {
+        printf("%.2f ", *(A + i)); 
+    }
+
+    free(A);
+    return 0;
+}
+
+Result:
+<img scr = "C:\Users\User\OneDrive\Документы\GitHub\Pavlova лр1\2.png" alt="">
+
+---
+
+Task 3: динамический 2D массив
+Выделите память под двумерный динамический массив двумя способами: классическим и непрерывным.
+
+List of identifiers: 
+Name | type | meaning
+row | int | количество строк
+column | int | количество столбцов
+A | int | массив
+**A | int | указатель на массив указателей
+i, j | int | параметры цикла
+
+Program code (classical):
+#include <stdio.h>
+#include <stdlib.h>
+
+int main()
+{
+    int row, column;
+    scanf("%d %d", &row, &column);
+
+    int **A = malloc(row * sizeof(int *));
+    if(A == NULL) {
+        printf("Не удалось выделить память\n");
+        return 1;
+    }
+
+    for(int i = 0; i < row; i++) {
+        A[i] = malloc(column * sizeof(int));
+        if (A[i] == NULL) {
+            printf("Не удалось выделить память для строки %d\n", i);
+            return 1;
+        }
+        for(int j = 0; j < column; j++){
+            scanf("%d", &A[i][j]);
+            printf("%d ", A[i][j]);
+        }
+        printf("\n");
+    }
+
+    for (int i = 0; i < row; i++)
+        free(A[i]);
+    free(A);
+
+    return 0;
+}
+
+Result:
+<img scr = "C:\Users\User\OneDrive\Документы\GitHub\Pavlova лр1\3.1.png" alt="">
+
+List of identifiers: 
+Name | type | meaning
+row | int | количество строк
+column | int | количество столбцов
+A | int | массив
+i, j | int | параметры цикла
+*A | int | указатель на A
+
+Program code (contiguous memory allocation):
+#include"stdio.h"
+#include"stdlib.h" 
+ 
+int main() { 
+     
+    int row, column; 
+ 
+    scanf("%d %d", &row, &column); 
+ 
+    int *A = malloc(row * column * sizeof(int)); 
+    if (A == NULL) { 
+        printf("Не удалось выделить память!"); 
+        return 1; 
+    } 
+    
+    for(int i = 0; i < row; i++){
+        for (int j = 0; j < column; j++){ 
+            scanf("%d", &A[j]); 
+            printf("%d ", A[j]); 
+        }
+        printf("\n");
+    }
+    free(A);
+}
+
+Result: 
+<img scr = "C:\Users\User\OneDrive\Документы\GitHub\Pavlova лр1\3.2.png" alt="">
+
+---
+
+Task 4: поменять местами два числа через указатели
+Написать программу, которая использует функцию для обмена значениями двух переменных через указатели.
+
+List of identifiers:
+Name | type | meaning
+a | int | вводная/результирующая переменная
+b | int | вводная/результирующая переменная
+*a | int | указатель на a
+*b | int | указателей на b
+swap | int | функция обмена
+
+Program code:
+int swap(int *a, int *b){
+    int m = *a;
+    *a = *b;
+    *b = m;
+    return(*a, *b);
+}
+
+#include"stdio.h"
+int main()
+{
+    int a = 23, b = 13;
+    printf("a = %d, b = %d\n", a, b);
+    swap(&a, &b);
+    printf("обмен: a = %d, b = %d\n", a, b);
+    return 0;
+}
+
+Result:
+<img scr = "C:\Users\User\OneDrive\Документы\GitHub\Pavlova лр1\4.png" alt="">
+
+---
+
+Task 5: поиск максимального элемента массива с помощью указателей
+Создать функцию, которая принимает массив целых чисел и его размер, а затем возвращает указатель на максималь
+ный элемент массива
+
+List of identifiers:
+Name | type | meaning
+A | int | массив
+n | int | размер массива
+i | int | параметр цикла
+*t | int | указатель на максимальный элемент
+max| int* | фунция 
+*max | int | указатель на максимальный элемент в функции 
+
+Program code:
+#include"stdio.h"
+
+int *max(int A[], int n){
+    int *max = A;
+    for(int i = 1; i<n; i++){
+        if(*max < A[i])
+            max = &A[i];
+    }
+    return(max);
+}
+
+int main()
+{
+    int A[] = {9, 6, 0, -7, 2, 0, 9};
+    int n = 7;
+    int *t = max(A, n);
+    
+    printf("%d", *t);
+        
+    return 0;
+}
+
+Result:
+<img scr = "C:\Users\User\OneDrive\Документы\GitHub\Pavlova лр1\5.png" alt="">
+
+---
+
+Task 6: реверс массива через указатели
+Реализовать функцию, которая переворачивает массив целых чисел, используя указатели для перемещения по эле
+ментам.
+
+List of identifiers:
+Name | type | meaning
+A | int | массив
+n | int | размер массива
+i | int | параметр цикла
+*start | int | указатель на первый элемент (изначально)
+*finish | int | указателей на второй элемент (изначально)
+reverse | int | функция для реверса
+*A | int | указатель на массив
+
+Program code:
+#include"stdio.h"
+
+int reverse(int *A, int n){
+    int *start = A;
+    int *finish = A + n - 1;
+    while(start < finish){
+        int t = *start;
+        *start = *finish;
+        *finish = t;
+        start++;
+        finish--;
+    }
+    
+}
+
+int main()
+{
+    int A[] = {1, 2, 3, 4, 5, 6, 7};
+    int n = 7;
+    for(int i = 0; i<n; i++)
+        printf("%d ", A[i]);
+        
+    reverse(A, n);
+    
+    printf("\n");
+    for(int i = 0; i<n; i++)
+        printf("%d ", A[i]);  
+    return 0;
+}
+
+Result:
+<img scr = "C:\Users\User\OneDrive\Документы\GitHub\Pavlova лр1\6.png" alt="">
+
+---
+
+Task 7: поиск подстроки в строке через указатели
+Реализовать функцию, которая находит первое вхождение одной строки в другую, используя указатели вместо индек
+сов для доступа к символам строки.
+
+List of identifiers:
+Name | type | meaning 
+A | char | массив
+B | char | массив с нужным словом
+*A | char | указатель на A
+*B | char | указатель на B
+len | int | количество символов в массиве B
+*m | char | указатель на массив с ввыводимым словом
+entrance | char | фунцкия 
+*p | char | указатель на элемент массива A
+*b | char | указатель на элемент массива B
+*a | char | указатель на элемент массива в нынешней итерации
+
+Program code:
+#include"stdio.h"
+
+char *entrance(char *A, char *B)
+{
+    for (char *p = A; *p != '\0'; p++){
+        char *a = p;
+        char *b = B;
+
+        while (*a != '\0' && *b != '\0' && *a == *b) {
+            a++;
+            b++;
+        }
+
+        if (*b == '\0')
+            return p;
+    }
+}
+
+int main(){
+    char A[] = "I don't speak English, sorry, Mango!";
+    char B[] = "sorry";
+
+    int len = 0;
+    for (char *b = B; *b != '\0'; ++b)
+        len++;
+
+    char *m = entrance(A, B);
+    if (m != 0)
+        printf("%.*s\n", len, m);
+    return 0;
+}
+
+Result:
+<img scr = "C:\Users\User\OneDrive\Документы\GitHub\Pavlova лр1\7.png" alt="">
+
+---
+
+Task 8: копирование строки через указатели
+Написать функцию, которая копирует одну строку в другую, используя указатели вместо встроенной функции strcpy
+
+List of identifiers:
+Name | type | meaning 
+A | char | вводный массив
+B | char | результирующий массив
+copy | char* | функция для копирования массива
+*a | char | указатель на элемент массива A
+*b | char | указатель на элемент массива B
+
+Program code:
+#include"stdio.h"
+char *copy(char *A, char *B){
+    char *a = A;
+    char *b = B;
+    while(*a != '\0'){
+        *b = *a;
+        a++;
+        b++;
+    }
+    return(B);
+}
+
+int main(){
+    char A[] = "I don't spaek English, sorry, Mango!";
+    char B[40];
+    copy(A, B);
+    printf("%s", B);
+    return 0;
+}
+
+Result:
+<img scr = "C:\Users\User\OneDrive\Документы\GitHub\Pavlova лр1\8.png" alt="">
+
+---
+
+Task 9: подсчет числа пробелов в строке
+Написать функцию, которая подсчитывает количество пробелов в строке, используя указатели для перемещения по
+символам строки.
+
+List of identifiers:
+Name | type | meaning 
+A | char | Массив
+n | int | количество пробелов
+space | int | функция для подсчёта пробелов
+*s | char | указатель на элемент массива A
+*A | char | указатель на массив A
+
+Program code:
+#include"stdio.h"
+int space(char *A){
+    char *s = A;
+    int n = 0;
+    while(*s != '\0'){
+        if(*s == ' ')
+            n++;
+        s++;
+    }
+    return(n);
+}
+
+int main(){
+    char A[] = "I don't spaek English, sorry, Mango!";
+    int n = space(A);
+    printf("%d", n);
+    return 0;
+}
+
+Result:
+<img scr = "C:\Users\User\OneDrive\Документы\GitHub\Pavlova лр1\9.png" alt="">
+
+---
+
+Task 10: указатель на функцию: сортировка массива
+Реализуйте функцию сортировки одномерного массива, которая принимает указатель на функцию сравнения. Эта
+функция сравнения должна определять порядок сортировки — по возрастанию или по убыванию. Внутри функции
+сортировки реализуйте обмен элементов массива местами с помощью функции swap, которая работает через указа
+тели.
+
+List of identifiers:
+Name | type | meaning 
+A | int | массив
+swap | void | функция обмена
+compare_ascending | int | для проверки по возрастанию
+compare_descending | int | для проверки по убыванию
+n | int | размер массива A
+sort | void | функция сортировки
+*f | int | указатель на функцию compare_ascending или compare_descending
+a, b | int | левое и правое сравнимое значение
+*a, *b | int | указатель на левое и правое сравнимое значение
+i, j | int | параметры циклов
+
+Program code:
+#include <stdio.h>
+
+void swap(int *a, int *b){
+    int t = *a;
+    *a = *b;
+    *b = t;
+}
+
+int compare_ascending(int a, int b) {
+return a > b;
+}
+
+int compare_descending(int a, int b) {
+return a < b;
+}
+
+void sort(int *A, int n, int (*f)(int, int)){
+    for(int i = 0; i < n - 1; i++){
+        for(int j = 0; j < n - 1 - i; j++){
+            if(f(*(A + j), *(A + j + 1)))
+                swap(A + j, A + j + 1);
+        }
+    }
+}
+
+int main()
+{
+    int A[7] = {7, -4, 6, 1, 0, 9, 5};
+    int n = 7;
+    
+    printf("По возрастанию: ");
+    sort(A, n, compare_ascending);
+    for(int i = 0; i < n; i++)
+        printf("%d ", A[i]);
+        
+    printf("\n");
+     
+    printf("По убыванию: ");
+    sort(A, n, compare_descending);
+    for(int i = 0; i < n; i++)
+        printf("%d ", A[i]);
+        
+    return 0;
+}
+
+Result:
+<img scr = "C:\Users\User\OneDrive\Документы\GitHub\Pavlova лр1\10.png" alt="">
+
+---
+
+Pavlova Krisrina ПОО-1 
